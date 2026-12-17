@@ -1,20 +1,23 @@
-# Ex.No:5(C)  FILE HANDLING USING JAVA
+# Ex.No:5(D) THREAD PRIORITY
+
 ## QUESTION:
-Write a Java program to create a new file named example.txt.
+Write a Java program to implement a extending thread class
 
 ## AIM:
-To write a Java program that creates a new file named example.txt using the File class and handles any possible I/O exceptions.
+To write a Java program that demonstrates multithreading by creating a user-defined thread class that extends Thread and executes its own run() method.
 
 ## ALGORITHM :
-1. Create a File object pointing to "example.txt".
+1. Create a class MyThread that extends the Thread class.
 
-2. Call the createNewFile() method to attempt creating the file.
+2. Override the run() method to print numbers from 1 to 5.
 
-3. If the method returns true, print that the file was created.
+3. In the main() method: Print a message indicating the main thread execution.
 
-4. If it returns false, print that the file already exists.
+4. Create an instance of MyThread.
 
-5. Surround the file-creation logic with a try–catch block to handle IOException.
+5. Call the start() method to begin execution in a separate thread.
+
+6. Allow the thread to run independently from the main thread.
 
 
 
@@ -23,41 +26,38 @@ To write a Java program that creates a new file named example.txt using the File
 ## PROGRAM:
  ```
 /*
-Program to implement a File Handling using Java
-Developed by: Yuvan Shankar M
+Program to implement a Thread Priority Concept using Java
+Developed by: Yuvan Shankar M 
 RegisterNumber: 212224220126
 */
 ```
 
 ## SOURCE CODE:
 ```java
-import java.io.File;
-import java.io.IOException;
-
-public class CreateNewFileExample {
-    public static void main(String[] args) {
-        try {
-            File file = new File("example.txt");
-            if (file.createNewFile()) {
-                System.out.println("File created: " + file.getName());
-            } else {
-                System.out.println("File already exists.");
-            }
-        } catch (IOException e) {
-            System.out.println("An error occurred: " + e.getMessage());
+public class MyThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Thread: " + i);
         }
+       
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Main thread finished");
+        MyThread t = new MyThread();
+        t.start();
     }
 }
 ```
 
+
 ## OUTPUT:
 
-<img width="768" height="255" alt="image" src="https://github.com/user-attachments/assets/ae4f968a-af58-4f91-8e79-baeea0fd9f29" />
-
+<img width="612" height="355" alt="image" src="https://github.com/user-attachments/assets/b583e00e-99ec-4ea3-b48f-e1305b42e783" />
 
 ## RESULT:
 
-Therefore the program successfully creates a new file named example.txt if it does not already exist.
+Therefore the program successfully creates a separate thread by extending Thread and executes the overridden run() method.
 
 
 
