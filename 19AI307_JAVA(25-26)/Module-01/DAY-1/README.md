@@ -22,7 +22,6 @@ Modulus (%)
 Displays the result of each operation in a separate line with a clear message.
 
 
-
 ## PROGRAM:
 
 ### Program to implement variables and Operators using Java
@@ -30,7 +29,6 @@ Displays the result of each operation in a separate line with a clear message.
 ### Developed by: Yuvan Shankar M
 
 ### RegisterNumber: 212224220126
-
 
 
 
@@ -73,7 +71,6 @@ public class ArithmeticOperations {
     }
 }
 ```
-
 
 
 
